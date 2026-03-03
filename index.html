@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JUSKA’s SYSTEM - بوت واتساب</title>
+    <style>
+        :root { --main-color: #ffffff; --bg-dark: #0a0a0a; --card-bg: #161616; --accent: #3498db; }
+        body { margin: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: var(--bg-dark); color: white; line-height: 1.6; }
+        .hero { height: 60vh; display: flex; flex-direction: column; justify-content: center; align-items: center; background: linear-gradient(to bottom, #1a1a1a, #0a0a0a); border-bottom: 1px solid #333; }
+        h1 { font-size: 3rem; margin: 0; letter-spacing: 3px; }
+        .download-btn { margin-top: 30px; padding: 15px 50px; background: white; color: black; text-decoration: none; border-radius: 50px; font-weight: bold; transition: 0.3s; box-shadow: 0 0 20px rgba(255,255,255,0.2); }
+        .download-btn:hover { transform: scale(1.05); background: #eee; }
+        
+        .content { max-width: 900px; margin: 50px auto; padding: 20px; }
+        .section { background: var(--card-bg); padding: 25px; border-radius: 15px; margin-bottom: 20px; border: 1px solid #222; }
+        h2 { color: var(--accent); border-bottom: 1px solid #333; padding-bottom: 10px; }
+        code { background: #000; color: #00ff00; padding: 2px 8px; border-radius: 4px; font-family: monospace; }
+        .command-box { background: #000; padding: 15px; border-radius: 8px; position: relative; overflow-x: auto; margin: 10px 0; border-left: 4px solid var(--accent); }
+        ol li { margin-bottom: 15px; }
+    </style>
+</head>
+<body>
+
+    <div class="hero">
+        <h1>𝑱𝑼𝑺𝑲𝑨’𝒔 𝑺𝒀𝑺𝑻𝑬𝑴</h1>
+        <p>نظام تشغيل البوت الأسرع والأكثر استقراراً</p>
+        <a href="bot_file.zip" download class="download-btn">📥 تحميل ملف البوت (ZIP)</a>
+    </div>
+
+    <div class="content">
+        
+        <div class="section">
+            <h2>1️⃣ التعديل عبر MT Manager</h2>
+            <p>قبل تشغيل البوت، يجب تعديل هويتك الخاصة:</p>
+            <ul>
+                <li>افتح تطبيق <b>MT Manager</b> وافتح ملف الـ ZIP.</li>
+                <li>ابحث عن ملف <code>config.js</code> أو <code>settings.js</code>.</li>
+                <li>غير رقم المطور <code>owner</code> إلى رقمك (بدون +).</li>
+                <li>احفظ التعديلات ووافق على تحديث الملف داخل الـ ZIP.</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>2️⃣ التشغيل عبر Termux (من الصفر)</h2>
+            <p>انسخ الأوامر التالية وضعها في تيرمكس بالترتيب:</p>
+            
+            <strong>أ- تثبيت الأساسيات:</strong>
+            <div class="command-box">
+                pkg update && pkg upgrade -y <br>
+                pkg install nodejs ffmpeg imagemagick -y
+            </div>
+
+            <strong>ب- الدخول للمجلد وفك الضغط:</strong>
+            <div class="command-box">
+                termux-setup-storage <br>
+                cd /sdcard/Download <br>
+                cp bot_file.zip $HOME && cd $HOME <br>
+                unzip bot_file.zip -d mybot && cd mybot
+            </div>
+
+            <strong>ج- تثبيت المكتبات والتشغيل:</strong>
+            <div class="command-box">
+                npm install <br>
+                node .
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>3️⃣ الربط بالباسوورد (Pairing Code)</h2>
+            <ol>
+                <li>بعد تشغيل البوت، اختر <b>Pairing Code</b> (رقم 2 غالباً).</li>
+                <li>اكتب رقم هاتفك مع رمز الدولة.</li>
+                <li>سيظهر كود (8 رموز)؛ افتح واتساب > الأجهزة المرتبطة > ربط برقم الهاتف وأدخل الكود.</li>
+            </ol>
+        </div>
+
+        <div class="section">
+            <h2>4️⃣ التعديل على الأوامر</h2>
+            <p>لتغيير ردود البوت أو إضافة أوامر:</p>
+            <ul>
+                <li>توجه لمجلد <code>plugins</code> داخل ملفات البوت.</li>
+                <li>افتح الملف البرمجي الخاص بالأمر بـ MT Manager.</li>
+                <li>عدل النصوص بين العلامات <code>' '</code> فقط للحفاظ على سلامة الكود.</li>
+            </ul>
+        </div>
+
+    </div>
+
+    <footer style="text-align: center; padding: 20px; color: #555;">
+        &copy; 2024 JUSKA’s SYSTEM - All Rights Reserved
+    </footer>
+
+</body>
+</html>
